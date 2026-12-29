@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-quem="sexta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis, Sexta-Feira e Ultron</title>
+<meta name="description" content="Site de apresentação de três assistentes para o seu PC: um programa, uma explica e o outro cobra.">
+<meta name="theme-color" content="#050308">
+<link rel="icon" href="figuras/sexta.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>.liga{display:none!important}.area{display:block!important}</style></noscript>
+</head>
+<body>
+<div class="ceu" aria-hidden="true"><i></i><i></i></div>
+<canvas id="nucleo" aria-hidden="true"></canvas>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="liga" id="liga" role="dialog" aria-modal="true" aria-label="Entrada do site">
+  <div class="lugar"></div>
+    <p class="recado" id="recado" role="status">Oi! Eu sou a Sexta-Feira, e explico tudo por aqui.</p>
+  <div class="botoes" id="ligar-botoes"><button class="botao cheio" id="ligar">Entrar com a voz</button><button class="botao" id="ligar-mudo">Entrar sem som</button></div>
+  <button class="pula" id="pular" hidden>Pular</button>
+</div>
+
+<header class="topo" id="topo">
+  <button class="marca" id="marca" aria-label="Ouvir a Sexta-Feira explicar esta página"><img src="figuras/sexta.svg" alt="" width="46" height="46"><span>Sexta-Feira</span></button><button class="falar" id="falar" aria-label="Perguntar falando"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Perguntar</span></button>
+  <nav aria-label="Áreas do site"><a href="#inicio">Início</a><a href="#explicacoes">Explicações</a><a href="#aplicativo">O aplicativo</a><a href="#instalar">Instalar</a><a href="#leis">Leis</a><a href="#duvidas">Dúvidas</a><a href="#baixar">Baixar</a></nav>
+  <div class="controles"><button id="musica" aria-pressed="false">Música</button><button id="leve" aria-pressed="false" aria-label="Modo leve">Leve</button></div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<section class="area inicio" data-area="inicio" aria-label="Início">
+  <h1>Eu te explico tudo por aqui.</h1>
+  <div class="lugar"></div>
+  <div class="pe"><p class="resumo">Sou a Sexta-Feira, a guia deste site. Mostro quem são os três assistentes, como instala e o que cada pacote traz.</p>
+  <div class="escuta" data-escuta="oi"></div>
+  <div class="botoes"><button class="botao" id="visita">Fazer a visita guiada</button><a class="botao" href="#explicacoes">Ver as explicações</a></div>
+  <p class="nota">Este é o site de apresentação. O aplicativo está em teste, e os downloads ainda não abriram.</p></div>
+</section>
+
+<section class="area explicacoes" data-area="explicacoes" aria-labelledby="t-explicacoes">
+  <div class="esq"><h2 id="t-explicacoes">Explicações</h2><p class="intro">As fichas do que cada um faz. Eu vou passando e explicando uma por uma.</p><div class="escuta" data-escuta="tres"></div><div class="lugar"></div></div>
+  <ul class="resumos" id="resumos"></ul>
+</section>
+
+<section class="area aplicativo" data-area="aplicativo" aria-labelledby="t-aplicativo">
+  <div class="esq"><h2 id="t-aplicativo">Aqui é o site. Eles trabalham no aplicativo.</h2><p class="intro">Aqui eu só explico. O Jarvis e o Ultron você encontra depois de instalar.</p><div class="escuta" data-escuta="aplicativo"></div><div class="lugares" id="lugares"></div></div>
+  <div class="fluxo"><div class="lugar"></div><h3>Como eles se dividem lá dentro</h3><div class="etapas-fluxo" id="fluxo" role="group" aria-label="Etapas de um pedido"></div><p class="conta-fluxo" id="conta-fluxo" aria-live="polite"></p></div>
+</section>
+
+<section class="area instalar" data-area="instalar" aria-labelledby="t-instalar">
+  <div class="esq"><h2 id="t-instalar">Veja como instala</h2><p class="intro">A janela ao lado é só um exemplo: clique à vontade, nada é instalado. Eu explico cada passo.</p><div class="escuta" data-escuta="instalar"></div><ol class="etapas" id="etapas"></ol><div class="lugar"></div></div>
+  <div class="janela" id="janela" role="group" aria-label="Exemplo do instalador"><div class="barra"><span id="j-titulo">Exemplo do instalador</span><span id="j-conta"></span></div><div class="dentro" id="dentro" aria-live="polite"></div><div class="rodape"><button class="botao" id="j-volta">Voltar</button><button class="botao ouvir" id="j-ouvir">Ouvir este passo</button><button class="botao cheio" id="j-segue">Continuar</button></div></div>
+</section>
+
+<section class="area leis" data-area="leis" aria-labelledby="t-robotica">
+  <div class="robotica"><h2 id="t-robotica">As 11 leis</h2><p class="intro">Dizem o que a máquina não pode fazer. Três são as leis da robótica, imaginadas pelo escritor Isaac Asimov e explicadas aqui com as nossas palavras. As outras oito foram criadas pelo Cleyson, o dono do projeto.</p><div class="escuta" data-escuta="leis"></div><h3 class="sub">As 3 da robótica</h3><ol class="tres-leis" id="tres-leis"></ol></div>
+  <div class="esq"><h2 id="t-leis">As 8 leis que o Cleyson criou</h2><p class="intro">Nasceram daquelas três e valem para os três irmãos, em qualquer pacote. Quando duas brigam, vale a que vem primeiro.</p><div class="lei" id="lei" aria-live="polite"></div></div>
+  <div class="anel" id="anel" role="group" aria-label="Escolha uma lei"><div class="lugar"></div></div>
+</section>
+
+<section class="area duvidas" data-area="duvidas" aria-labelledby="t-duvidas">
+  <div class="esq"><h2 id="t-duvidas">Dúvidas</h2><p class="intro">Não achou a sua? Toque no microfone lá em cima e pergunte.</p><div class="escuta" data-escuta="duvidas"></div><button class="botao" id="perguntar">Perguntar falando</button><div class="lugar"></div></div>
+  <div id="lista-duvidas"></div>
+</section>
+
+<section class="area baixar" data-area="baixar" aria-labelledby="t-baixar">
+  <div class="cima"><h2 id="t-baixar">Quem você vai levar?</h2>
+  <div class="escuta" data-escuta="baixar"></div><fieldset class="sistemas"><legend>Seu sistema</legend><label><input type="radio" name="so" value="windows" checked><span>Windows</span></label><label><input type="radio" name="so" value="linux"><span>Linux</span></label><label><input type="radio" name="so" value="mac"><span>macOS</span></label></fieldset><p class="intro" id="aviso" role="status"></p></div>
+  <div class="lugar"></div>
+  <div class="coletiva"><h3>Antes de baixar: a sua conta</h3><p>É de graça, mas o aplicativo só abre com uma conta. Você entra com o Google, ou cria uma com o seu e-mail e uma senha. Para ver este site e baixar, não precisa.</p></div>
+  <div class="coletiva"><h3>E a memória coletiva</h3><p>Cada assistente é seu, mas todos aprendem juntos. O que um aprende vai para o nosso site e volta para todo mundo numa atualização. Todos participam, e o aplicativo avisa no começo de cada conversa.</p><p>Suas conversas, seu nome, seus arquivos e suas senhas não vão: ficam no seu computador.</p></div>
+  <ul class="pacotes" id="pacotes"></ul>
+</section>
+
+<section class="area creditos" data-area="creditos" aria-labelledby="t-creditos">
+  <div class="esq"><h2 id="t-creditos">Créditos</h2><p class="intro">As peças que outras pessoas fizeram e deixaram a gente usar.</p><div class="escuta" data-escuta="creditos"></div><div class="lugar"></div></div>
+  <dl class="lista-creditos" id="lista-creditos"></dl>
+</section>
+</main>
+<footer class="fim" id="fim"><p>Projeto independente, feito por fãs e de graça. Não tem ligação com a Marvel nem com a Disney.</p><a href="#creditos">Créditos</a></footer>
+
+<aside class="guia" id="guia" aria-label="Sexta-Feira" hidden>
+  <p class="estado" id="estado" role="status"></p>
+  <div class="fala" id="fala" aria-live="polite"></div>
+  <form id="form" hidden><label class="so-leitor" for="texto">Sua pergunta</label><input id="texto" autocomplete="off" maxlength="160" placeholder="Escreva sua pergunta"><button class="azul">Enviar</button></form>
+  <div class="passeio" id="passeio" hidden><button id="volta">Voltar</button><span id="conta"></span><button id="segue" class="azul">Próximo</button><button id="para">Parar</button></div>
+  <div class="acoes" id="acoes"><button class="azul" id="de-novo">Falar de novo</button><button id="escrever">Escrever</button><button id="fechar">Fechar</button></div>
+</aside>
+<div class="bilhete" id="bilhete" role="status" hidden></div>
+<script src="ajustes.js"></script><script src="falas.js"></script><script src="dados.js"></script><script src="nucleo.js"></script><script src="som.js"></script><script src="site.js"></script>
+</body>
+</html>
